@@ -1,0 +1,46 @@
+# Runs the Gradio app in a container. It connects to:
+#   * the EXISTING PostgreSQL+AGE+pgvector container (published on host port 5456)
+#   * the Ollama server running on the host (port 11434)
+# via host.docker.internal.
+#
+#   docker compose up --build
+#   open http://localhost:7860
+#
+# (An optional `db` service is included, commented out, for a from-scratch setup.)
+
+services:
+  app:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      POSTGRES_HOST: host.docker.internal
+      POSTGRES_PORT: "5456"
+      POSTGRES_USER: postgresUser
+      POSTGRES_PASSWORD: postgresPW
+      POSTGRES_DB: postgresDB
+      OLLAMA_HOST: http://host.docker.internal:11434
+      LLM_MODEL: llama3.2:latest
+      EMBED_MODEL: nomic-embed-text:latest
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux
+
+  # --- Optional: spin up the database too (from-scratch reproduction) ---------
+  # Uncomment if you do NOT already have the age_vector_v2 container running.
+  # Requires an image that bundles Apache AGE + pgvector for PostgreSQL 16.
+  #
+  # db:
+  #   image: pg16-age-vector            # your local image, or a public AGE+pgvector image
+  #   environment:
+  #     POSTGRES_USER: postgresUser
+  #     POSTGRES_PASSWORD: postgresPW
+  #     POSTGRES_DB: postgresDB
+  #   ports:
+  #     - "5456:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #
+  # Then set the app's POSTGRES_HOST to `db` and add `depends_on: [db]`.
+  #
+  # volumes:
+  #   pgdata:

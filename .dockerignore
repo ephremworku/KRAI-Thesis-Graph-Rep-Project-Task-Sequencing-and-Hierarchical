@@ -1,0 +1,7 @@
+.venv/
+.pip-tmp/
+__pycache__/
+*.pyc
+.gradio/
+.git/
+.env

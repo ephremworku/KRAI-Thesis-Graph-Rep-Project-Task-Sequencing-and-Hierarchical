@@ -1,0 +1,6 @@
+The Master Controller is a VLM-based component that selects experts from the Expert Pool.
+Each Expert executes on a Robot. The dual-arm manipulator uses force/torque sensors.
+Neural network experts perform grasping tasks. Classical control experts such as PID
+controllers handle trajectory tracking. The Master Controller runs at low frequency,
+while experts run at high frequency. Warsaw University of Technology validates the
+manipulation tasks. Chosun University validates aerial navigation tasks with quadrotor drones.
